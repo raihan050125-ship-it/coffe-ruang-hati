@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Ruang Hati - Tembilahan</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- TEMA WARNA & ASSIGNMENT --- */
+        :root {
+            --primary-color: #4a3525; /* Cokelat Kopi Tua */
+            --secondary-color: #8c6239; /* Cokelat Susu Warm */
+            --accent-color: #606c38; /* Hijau Sage/Botanical */
+            --bg-light: #fdfaf6; /* Krem Lembut */
+            --text-dark: #2b2118;
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            background: linear-gradient(rgba(43, 33, 24, 0.7), rgba(74, 53, 37, 0.85)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .btn-menu {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-menu:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- INFO KEDAI (ALAMAT) --- */
+        .info-section {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .info-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .info-container i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Gambar Menu Otomatis via Unsplash Source */
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e6dfd5;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .menu-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        /* --- MEDSOS & FOOTER --- */
+        footer {
+            background-color: #211912;
+            color: #a89a8d;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .social-icons a {
+            color: #a89a8d;
+            font-size: 1.5rem;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            border: 1px solid #4a3525;
+            border-radius: 50%;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--text-light);
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* Responsive Tweak */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .info-container { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <h1>KOPI RUANG HATI</h1>
+        <p>Seduh Cerita, Temukan Rasa di Setiap Cangkir</p>
+        <a href="#menu" class="btn-menu">Lihat Menu Kami</a>
+    </header>
+
+    <!-- ALAMAT SECTION -->
+    <section class="info-section">
+        <div class="info-container">
+            <i class="fa-solid fa-location-dot"></i>
+            <span><strong>Alamat:</strong> Jl. Merdeka, Kota Tembilahan</span>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Menu Pilihan Kami</h2>
+        
+        <div class="menu-grid">
+            
+            <!-- Menu 1 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=500" alt="Es Kopi Susu Gula Aren">
+                <div class="menu-info">
+                    <span class="menu-tag">Miniman Dingin</span>
+                    <div class="menu-title">Es Kopi Susu Gula Aren</div>
+                    <div class="menu-price">Rp 18.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?q=80&w=500" alt="Manual Brew V60">
+                <div class="menu-info">
+                    <span class="menu-tag">Kopi Klasik</span>
+                    <div class="menu-title">Manual Brew V60 (Gayo)</div>
+                    <div class="menu-price">Rp 22.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 3 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=500" alt="Cafe Latte Hot">
+                <div class="menu-info">
+                    <span class="menu-tag">Kopi Panas</span>
+                    <div class="menu-title">Cafe Latte Hot</div>
+                    <div class="menu-price">Rp 20.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 4 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1534706936160-d5ee6b13798b?q=80&w=500" alt="Matcha Latte Creamy">
+                <div class="menu-info">
+                    <span class="menu-tag">Non-Kopi</span>
+                    <div class="menu-title">Matcha Latte Creamy</div>
+                    <div class="menu-price">Rp 23.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 5 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=500" alt="Ice Lychee Tea">
+                <div class="menu-info">
+                    <span class="menu-tag">Non-Kopi</span>
+                    <div class="menu-title">Ice Lychee Tea</div>
+                    <div class="menu-price">Rp 15.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 6 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500" alt="Croissant Original">
+                <div class="menu-info">
+                    <span class="menu-tag">Pastry</span>
+                    <div class="menu-title">Croissant Original Butter</div>
+                    <div class="menu-price">Rp 18.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 7 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=500" alt="Roti Bakar Cokelat Keju">
+                <div class="menu-info">
+                    <span class="menu-tag">Makanan Ringan</span>
+                    <div class="menu-title">Roti Bakar Cokelat Keju</div>
+                    <div class="menu-price">Rp 15.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 8 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=500" alt="Kentang Goreng Krispi">
+                <div class="menu-info">
+                    <span class="menu-tag">Makanan Ringan</span>
+                    <div class="menu-title">French Fries BBQ</div>
+                    <div class="menu-price">Rp 14.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 9 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" alt="Rice Bowl Chicken Teriyaki">
+                <div class="menu-info">
+                    <span class="menu-tag">Makanan Berat</span>
+                    <div class="menu-title">Rice Bowl Chicken Teriyaki</div>
+                    <div class="menu-price">Rp 28.000</div>
+                </div>
+            </div>
+
+            <!-- Menu 10 -->
+            <div class="menu-item">
+                <img class="menu-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500" alt="Spaghetti Carbonara">
+                <div class="menu-info">
+                    <span class="menu-tag">Makanan Berat</span>
+                    <div class="menu-title">Spaghetti Carbonara</div>
+                    <div class="menu-price">Rp 25.000</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MEDSOS & FOOTER SECTION -->
+    <footer>
+        <p>Hubungi & Ikuti Keseruan Kami di Media Sosial</p>
+        <div class="social-icons">
+            <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://whatsapp.com" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.6;">&copy; 2026 Kopi Ruang Hati Tembilahan. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
